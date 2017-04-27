@@ -1,14 +1,26 @@
-Классы, аннотированные как @Entity, - называются классами-сущностями и соответствуют таблицам в БД.
+Классы, аннотированные как `@Entity`, - называются классами-сущностями и соответствуют таблицам в БД.
 
-Для приложения Library создаем классы-сущности для таблиц author и book и помещаем в пакет dao (data access object). Для таблицы author получаем класс User с полями id, firstName, lastName. Для связи таблицы author с таблицей book используем поле private Set books;но будет соответствовать тому, что у одного автора есть много произведений. @Entity public class Author { private Set books; private long id; private String firstName; private String lastName; }
+Для приложения `Library` создаем классы-сущности для таблиц `author` и `book` и помещаем в пакет dao (data access object). Для таблицы `author` получаем класс `User` с полями `id, firstName, lastName`. Для связи таблицы `author` с таблицей `book` используем поле `private Set books;`, но будет соответствовать тому, что у одного автора есть много произведений. 
+
+```java
+@Entity
+public class Author { 
+private Set books;
+ private long id;
+ private String firstName;
+ private String lastName; 
+}
+```
 
 Далее добавляем пустой конструктор (генерируется автоматически через сочетание клавиш Alt+Insert)
 
+```java
 public Author(){
 
 }
+```
 и геттеры и сеттеры для всех полей класса author (генерируются автоматически через сочетание клавиш Alt+Insert)
-
+```java
 public long getId() { return id; }
 
 public void setId(long id) {
@@ -41,18 +53,22 @@ public Set<Book> getBooks() {
 public void setBooks(Set<Book>books) {
     this.books = books;
 }
+```
+Для описания соответствия между БД и java-классом добавляем аннотацию `@Table` именем класса и аннотацию `@Column` над геттерами полей.
 
-Для описания соответствия между БД и java-классом добавляем аннотацию @Table именем класса и аннтотацию @Column над геттерами полей.
+Для аннотации `@Table` указывается имя таблицы и имя схемы в БД `@Table(name = "AUTHOR", schema = "java_books")`
 
-Для аннотации @Table указывается имя таблицы и имя схемы в БД @Table(name = "AUTHOR", schema = "java_books")
+Для аннотации `@Column` указывается имя колонки в БД name, обязательность заполнения `nullable` и уникальность поля `unique`
 
-Для аннотации @Column указывается имя колонки в БД name, обязательность заполнения nullable и уникальность поля unique
+Колонка, которая соответствует автоинкрементируемому значению в БД, аннотируется как `@GeneratedValue(strategy = GenerationType.IDENTITY)`
 
-Колонка, которая соответствует автоинкрементируемому значению в БД, аннотируется как @GeneratedValue(strategy = GenerationType.IDENTITY)
+Колонка, соответствующая `PRIMARY KEY` аннотируется `@Id`
 
-Колонка, соответствующая PRIMARY KEY аннотируется @Id
-
-@Id @GeneratedValue(strategy = GenerationType.IDENTITY) @Column(name = "ID", nullable = false, unique = true) public long getId() { return id; }
+```java
+@Id 
+@GeneratedValue(strategy = GenerationType.IDENTITY) 
+@Column(name = "ID", nullable = false, unique = true) 
+public long getId() { return id; }
 
 public void setId(long id) {
     this.id = id;
@@ -75,16 +91,26 @@ public String getLastName() {
 public void setLastName(String last_name) {
     this.lastName = last_name;
 }
-Связь между таблицами User и Post указывается через аннотацию @OneToMany для которой указывается режим связывания fetch = FetchType.EAGER и имя поля в таблице Post с которым идет связка mappedBy = "author".
-
-@OneToMany(fetch = FetchType.EAGER, mappedBy = "author") public Set getBooks() { return books; }
+```
+Связь между таблицами `User` и `Post` указывается через аннотацию `@OneToMany` для которой указывается режим связывания `fetch = FetchType.EAGER` и имя поля в таблице `Post` с которым идет связка `mappedBy = "author"`.
+```java
+@OneToMany(fetch = FetchType.EAGER, mappedBy = "author")
+ public Set getBooks() { return books; }
 
 public void setBooks(Set<Book>books) {
     this.books = books;
 }
-Делаем тоже самое для таблицы book
-
-@Entity @Table(name = "BOOK", schema = "java_books") public class Book { private Long authorId; private long id; private String name; private int price; private String reviews; private int rating; private Author author = null; private String genre;
+```
+Делаем тоже самое для таблицы `book`
+```java
+@Entity 
+@Table(name = "BOOK", schema = "java_books") 
+public class Book {
+ private Long authorId;
+ private long id;
+ private String name;
+ private int price;
+ private String reviews; private int rating; private Author author = null; private String genre;
 
 public Book(){
 
@@ -175,3 +201,4 @@ public Long getAuthorId() {
 public void setAuthorId(Long authorId) {
     this.authorId = authorId;
 }
+```
