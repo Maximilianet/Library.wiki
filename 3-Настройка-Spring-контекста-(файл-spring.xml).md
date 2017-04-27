@@ -40,7 +40,7 @@ Spring - это очень популярный фреймворк, позвол
 		<property name="driverClassName" value="org.postgresql.Driver" />
 		<property name="url" value="jdbc:postgresql://localhost:5432/postgres" />
 		<property name="username" value="postgres" />
-		<property name="password" value="123" />
+		<property name="password" value="12345" />
 	</bean>`
 
 Здесь объявляется бин с именем `dataSource` (имена бинов начинаются с маленькой буквы), указывается какому классу принадлежит этот бин - `BasicDataSource` (всегда указывается полное имя класса). Далее между тегами `<bean></bean>` прописывают чему равны свойства бина.
