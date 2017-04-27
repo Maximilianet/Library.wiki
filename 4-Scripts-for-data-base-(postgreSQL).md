@@ -7,7 +7,7 @@
 * first_name - имя автора
 * last_name - фамилия автора.
 
-### Колонки таблицы book.
+### Колонки таблицы Book.
 * id - порядковый номер записи в таблице (считаем, что это обязательное поле для каждой таблицы)
 * name - название произведения 
 * price - цена книги 
@@ -44,11 +44,11 @@ FK у нас получается такой: У каждой публикаци
 
 Соединяя все описания, получаем следующие скрипты для создания таблиц.
 
-### 1.Создание отдельной схемы, чтобы таблицы не лежали где попало.
+### 1. Создание отдельной схемы, чтобы таблицы не лежали где попало.
 
 `CREATE SCHEMA IF NOT EXISTS JAVA_BOOKS;`
 
-### Создаем таблицу авторы. Для поля id указываем то, что это PRIMARY KEY.
+### 2. Создаем таблицу авторы. Для поля id указываем то, что это PRIMARY KEY.
 
 `"CREATE TABLE IF NOT EXISTS JAVA_BOOKS.AUTHOR " + " ( " + " ID SERIAL PRIMARY KEY NOT NULL, " + " FIRST_NAME VARCHAR(50) NOT NULL, " + " LAST_NAME VARCHAR(50) NOT NULL " + " ) ";` 
 
@@ -56,8 +56,8 @@ FK у нас получается такой: У каждой публикаци
 
 `"CREATE TABLE IF NOT EXISTS JAVA_BOOKS.BOOK " + " ( " + " ID SERIAL PRIMARY KEY NOT NULL, " + " NAME VARCHAR(100) NOT NULL, " + " PRICE INT NOT NULL, " + " REVIEWS VARCHAR(500) NOT NULL," + " RATING INT NOT NULL," + " AUTHOR_ID INT NOT NULL," + " GENRE VARCHAR(50) NOT NULL" + " ) ";` 
 
-### 4. Создаем внешний ключ для таблицы Публикаций.
+### 4. Создаем внешний ключ для таблицы Book.
 
 Для этого создаем запрос на изменение таблицы book `(ALTER TABLE JAVA_BOOKS.BOOK)`, указываем, что изменение будет состоять в добавлении ограничения с именем `FK_BOOK(ADD CONSTRAINT FK_BOOK)` и указываем в чем собственно будет состоять наше ограничение: внешний ключ для поля `AUTHOR_ID`, которое будет ссылаться на таблицу `author` и ее поле `ID (FOREIGN KEY (AUTHOR_ID) REFERENCES JAVA_BOOKS.AUTHOR (ID))`. В конце добавляем, что соответствие должно быть полным `(MATCH FULL)`. Получаем следующий скрипт:
 
-`ALTER TABLE JAVA_BOOKS.BOOK ADD CONSTRAINT FK_BOOK FOREIGN KEY (AUTHOR_ID) REFERENCES JAVA_BOOKS.AUTHOR (ID) MATCH FULL ;`
+`ALTER TABLE JAVA_BOOKS.BOOK ADD CONSTRAINT FK_BOOK FOREIGN KEY (AUTHOR_ID) REFERENCES JAVA_BOOKS.AUTHOR (ID) MATCH FULL;`
