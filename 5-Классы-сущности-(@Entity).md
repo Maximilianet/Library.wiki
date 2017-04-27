@@ -41,6 +41,7 @@ public Set<Book> getBooks() {
 public void setBooks(Set<Book>books) {
     this.books = books;
 }
+
 Для описания соответствия между БД и java-классом добавляем аннотацию @Table именем класса и аннтотацию @Column над геттерами полей.
 
 Для аннотации @Table указывается имя таблицы и имя схемы в БД @Table(name = "AUTHOR", schema = "java_books")
