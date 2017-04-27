@@ -56,13 +56,13 @@ public void setBooks(Set<Book>books) {
 ```
 Для описания соответствия между БД и java-классом добавляем аннотацию `@Table` именем класса и аннотацию `@Column` над геттерами полей.
 
-Для аннотации `@Table` указывается имя таблицы и имя схемы в БД `@Table(name = "AUTHOR", schema = "java_books")`
+* Для аннотации `@Table` указывается имя таблицы и имя схемы в БД `@Table(name = "AUTHOR", schema = "java_books")`
 
-Для аннотации `@Column` указывается имя колонки в БД name, обязательность заполнения `nullable` и уникальность поля `unique`
+* Для аннотации `@Column` указывается имя колонки в БД name, обязательность заполнения `nullable` и уникальность поля `unique`
 
-Колонка, которая соответствует автоинкрементируемому значению в БД, аннотируется как `@GeneratedValue(strategy = GenerationType.IDENTITY)`
+* Колонка, которая соответствует автоинкрементируемому значению в БД, аннотируется как `@GeneratedValue(strategy = GenerationType.IDENTITY)`
 
-Колонка, соответствующая `PRIMARY KEY` аннотируется `@Id`
+* Колонка, соответствующая `PRIMARY KEY` аннотируется `@Id`
 
 ```java
 @Id 
@@ -101,7 +101,7 @@ public void setBooks(Set<Book>books) {
     this.books = books;
 }
 ```
-Делаем тоже самое для таблицы `book`
+### Делаем тоже самое для таблицы `book`
 ```java
 @Entity 
 @Table(name = "BOOK", schema = "java_books") 
