@@ -1,4 +1,4 @@
-Для работы с БД принято использовать DAO-классы с аннотацией @Repository. Эти классы мы создали в пакете dal (data access logic), они отвечают за сохранение, удаление и поиск информации в БД. Для каждой сущности @Entity создается свой DAO-класс. Например для сущности Author имеем DAO-класс AuthorDaoImpl.java. Кроме DAO-класса по спецификации Spring-а необходимо создать DAO-интерфейс для доступа к этому классу AuthorDao.java. Интерфейс будет содержать список реализуемых методов, а класс - реализацию (описание) этих методов.
+Для работы с БД принято использовать DAO-классы с аннотацией `@Repository`. Эти классы мы создали в пакете dal (data access logic), они отвечают за сохранение, удаление и поиск информации в БД. Для каждой сущности `@Entity` создается свой DAO-класс. Например для сущности Author имеем DAO-класс `AuthorDaoImpl.java`. Кроме DAO-класса по спецификации Spring-а необходимо создать DAO-интерфейс для доступа к этому классу `AuthorDao.java`. Интерфейс будет содержать список реализуемых методов, а класс - реализацию (описание) этих методов.
 ```java
 public interface AuthorDao{
 
@@ -25,7 +25,7 @@ public class AuthorDaoImpl implements AuthorDao{
 private SessionFactory sessionFactory;
 ```
  
-Здесь наиболее простой из запросов к БД - это запрос на сохранение новой записи в таблицу. Для того, чтобы операция выполнилась успешно, нам необходимо с помощью фабрики сессий открыть сессию работы в БД (Session session = this.sessionFactory.openSession();) и открыть транзакцию внутри этой сесии (Transaction tx = session.beginTransaction();). Это стандартные процедуры, которые нужно выполнить перед тем как наша сессия будет что-то сохранять (session.persist(entity);). После окончания выполнения запросов к БД транзакцию следует подтвердить (закоммитить) (tx.commit();), а сессию - закрыть (session.close();).
+Здесь наиболее простой из запросов к БД - это запрос на сохранение новой записи в таблицу. Для того, чтобы операция выполнилась успешно, нам необходимо с помощью фабрики сессий открыть сессию работы в БД `(Session session = this.sessionFactory.openSession();)` и открыть транзакцию внутри этой сесcии `(Transaction tx = session.beginTransaction();)`. Это стандартные процедуры, которые нужно выполнить перед тем как наша сессия будет что-то сохранять `(session.persist(entity);)`. После окончания выполнения запросов к БД транзакцию следует подтвердить (закоммитить) `(tx.commit();)`, а сессию - закрыть `(session.close();)`.
 
 ```java
 public void save(Author entity){
@@ -41,7 +41,7 @@ public void save(Author entity){
 
 ### Запросы к БД через DataSource
 
-Для реализации запросов через DataSource подключаем соответствующий бин аннотацией @Autowired
+Для реализации запросов через DataSource подключаем соответствующий бин аннотацией `@Autowired`
 ```java
 @Autowired
 private DataSource dataSource;
@@ -75,7 +75,7 @@ public Author findByFirstNameAndLastName(String firstName, String lastName){
 JdbcTemplate jdbc = new JdbcTemplate(dataSource);
 ```
  
-Далее формируем строку SQL запроса, в которой вопросительными знаками отметим места вставки параметорв запроса (имени и фамилии).
+Далее формируем строку SQL запроса, в которой вопросительными знаками отметим места вставки параметров запроса (имени и фамилии).
 
 ```java
 String sql = ""
@@ -84,7 +84,7 @@ String sql = ""
                 + " AND LAST_NAME = ? ";
 ```
  
-Третьим этапом отдаем строку с SQL запросом на исполнение. При этом в параметрах функции queryForObject() указываем SQL-строку (sql), параметры, подставляемые вместо вопросительных знаков (new Object[] { firstName, lastName }) и экземпляр класса AuthorRowMapper, который поможет нам распарсить полученный от БД ответ в нужную нам сущность Author (new AuthorRowMapper(Author.class)).
+Третьим этапом отдаем строку с SQL запросом на исполнение. При этом в параметрах функции `queryForObject()` указываем SQL-строку (sql), параметры, подставляемые вместо вопросительных знаков `(new Object[] { firstName, lastName })` и экземпляр класса `AuthorRowMapper`, который поможет нам распарсить полученный от БД ответ в нужную нам сущность `Author (new AuthorRowMapper(Author.class))`.
 
 ```java
  Author author = (Author) jdbc.queryForObject(
@@ -96,7 +96,7 @@ String sql = ""
  
 ### Мапперы ответов от БД
 
-Для того чтобы распарсить ответ от БД на наши SQL запросы создали класс-маппер AuthorRowMapper. Этот класс будет наследоваться от библиотечного класса BeanPropertyRowMapper и иметь один конструктор (public AuthorRowMapper(Class mappedClass)) и один метод (public Object mapRow(ResultSet rs, int rowNum)).
+Для того чтобы распарсить ответ от БД на наши SQL запросы создали класс-маппер `AuthorRowMapper`. Этот класс будет наследоваться от библиотечного класса `BeanPropertyRowMapper` и иметь один конструктор `(public AuthorRowMapper(Class mappedClass))` и один метод `(public Object mapRow(ResultSet rs, int rowNum))`.
 
 ```java
 public class AuthorRowMapper extends BeanPropertyRowMapper{
